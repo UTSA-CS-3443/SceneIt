@@ -23,6 +23,19 @@
 #addEntryButton:hover {
     -fx-background-color: #685CFF;
 }
+#sortByButton {
+    -fx-background-color: #1F2937;
+    -fx-background-radius: 8px;
+}
+
+#sortByButton .label {
+    -fx-font-weight: bold;
+}
+
+#sortByButton:hover {
+    -fx-background-color: #334155;
+}
+
 .toggle-button {
     -fx-background-color: #1F2937;
     -fx-text-fill: white;

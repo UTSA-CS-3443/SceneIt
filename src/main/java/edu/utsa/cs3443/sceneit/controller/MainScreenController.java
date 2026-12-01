@@ -8,34 +8,121 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.control.*;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import edu.utsa.cs3443.sceneit.model.CsvStorage;
 import javafx.stage.Modality;
 import javafx.scene.input.MouseButton;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Locale;
+
 import javafx.geometry.Pos;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 
 public class MainScreenController {
 
+    private enum SortOrder {
+        TITLE_AZ,
+        TITLE_ZA,
+        DATE_NEWEST,
+        DATE_OLDEST,
+        RATING_HIGHEST,
+        RATING_LOWEST
+    }
+
     private Manager manager;
+    private SortOrder currentSortOrder = SortOrder.TITLE_AZ;
     @FXML
     private ListView<Media> mediaListView;
     @FXML
     private Button addEntryButton;
     private WatchStatus currentWatchStatus = WatchStatus.WATCHED;
+    @FXML
+    private MenuItem sortByRatingHighestButton;
+    @FXML
+    private MenuItem sortByRatingLowestButton;
 
     public void setManager(Manager manager) {
         this.manager = manager;
         showWatched(); // By default, we show the Watched list as entry to the main-screen
     }
 
+    private void applyCurrentSort() {
+        List<Media> entries = mediaListView.getItems();
+
+        switch(currentSortOrder) {
+            case TITLE_AZ:
+                entries.sort((first, second) -> first.getTitle().compareToIgnoreCase(second.getTitle()));
+                break;
+            case TITLE_ZA:
+                entries.sort((first, second) -> second.getTitle().compareToIgnoreCase(first.getTitle()));
+                break;
+            case DATE_NEWEST:
+                entries.sort((first, second) -> second.getDate().compareTo(first.getDate()));
+                break;
+            case DATE_OLDEST:
+                entries.sort((first, second) -> first.getDate().compareTo(second.getDate()));
+                break;
+            case RATING_HIGHEST:
+                if (currentWatchStatus == WatchStatus.WANT_TO_WATCH) {
+                    break;
+                }
+
+                entries.sort((first, second) -> second.getRating().compareTo(first.getRating()));
+                break;
+            case RATING_LOWEST:
+                if (currentWatchStatus == WatchStatus.WANT_TO_WATCH) {
+                    break;
+                }
+
+                entries.sort((first, second) -> first.getRating().compareTo(second.getRating()));
+                break;
+        }
+
+    }
+
+    @FXML
+    private void handleSortByTitleAZ(ActionEvent event) {
+        currentSortOrder = SortOrder.TITLE_AZ;
+        applyCurrentSort();
+    }
+    @FXML
+    private void handleSortByTitleZA(ActionEvent event) {
+        currentSortOrder = SortOrder.TITLE_ZA;
+        applyCurrentSort();
+    }
+    @FXML
+    private void handleSortByDateNewest(ActionEvent event) {
+        currentSortOrder = SortOrder.DATE_NEWEST;
+        applyCurrentSort();
+    }
+    @FXML
+    private void handleSortByDateOldest(ActionEvent event) {
+        currentSortOrder = SortOrder.DATE_OLDEST;
+        applyCurrentSort();
+    }
+    @FXML
+    private void handleSortByRatingHighest(ActionEvent event) {
+        currentSortOrder = SortOrder.RATING_HIGHEST;
+        applyCurrentSort();
+    }
+    @FXML
+    private void handleSortByRatingLowest(ActionEvent event) {
+        currentSortOrder = SortOrder.RATING_LOWEST;
+        applyCurrentSort();
+    }
+
     @FXML
     private void showWatched() {
         currentWatchStatus = WatchStatus.WATCHED;
         mediaListView.getItems().setAll(manager.getByStatus(WatchStatus.WATCHED));
+        sortByRatingHighestButton.setDisable(false);
+        sortByRatingLowestButton.setDisable(false);
+        applyCurrentSort();
         addEntryButton.setVisible(true);
         addEntryButton.setManaged(true);
     }
@@ -43,6 +130,9 @@ public class MainScreenController {
     private void showWantToWatch() {
         currentWatchStatus = WatchStatus.WANT_TO_WATCH;
         mediaListView.getItems().setAll(manager.getByStatus(WatchStatus.WANT_TO_WATCH));
+        sortByRatingHighestButton.setDisable(true);
+        sortByRatingLowestButton.setDisable(true);
+        applyCurrentSort();
         addEntryButton.setVisible(true);
         addEntryButton.setManaged(true);
     }
@@ -50,6 +140,9 @@ public class MainScreenController {
     private void showSceneIts() {
         currentWatchStatus = WatchStatus.SCENEIT;
         mediaListView.getItems().setAll(manager.getSceneIts());
+        sortByRatingHighestButton.setDisable(false);
+        sortByRatingLowestButton.setDisable(false);
+        applyCurrentSort();
         addEntryButton.setVisible(false);
         addEntryButton.setManaged(false);
     }
@@ -245,6 +338,10 @@ public class MainScreenController {
                 // Make the label have a HBox layout
                 HBox.setHgrow(title, Priority.ALWAYS);
 
+                Label date = new Label();
+                date.setText(media.getDate().format(DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.US)));
+                date.setStyle("-fx-font-size: 18px");
+
                 // Create the two menu choices that will pop up when clicking three dots button on each cell
                 MenuItem edit = new MenuItem("Edit");
                 MenuItem delete = new MenuItem("Delete");
@@ -255,7 +352,7 @@ public class MainScreenController {
                 MenuButton options = new MenuButton("•••", null, edit, delete);
 
                 // Arrange and display row
-                HBox row = new HBox(10, title, options);
+                HBox row = new HBox(10, title, date, options);
                 row.setAlignment(Pos.CENTER_LEFT);
                 setGraphic(row);
 

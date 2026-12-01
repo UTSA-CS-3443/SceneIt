@@ -4,6 +4,8 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.BorderPane?>
@@ -27,14 +29,31 @@
                   </Label>
                </left>
                <right>
-                  <Button fx:id="addEntryButton" mnemonicParsing="false" onAction="#handleAddEntryButton" text="➕ Add new entry" BorderPane.alignment="CENTER">
-                     <font>
-                        <Font name="Verdana" size="18.0" />
-                     </font>
+                  <HBox alignment="CENTER_RIGHT" spacing="12.0" BorderPane.alignment="CENTER_RIGHT">
+                     <children>
+                        <MenuButton fx:id="sortByButton" mnemonicParsing="false" text="Sort by" textFill="WHITE">
+                           <items>
+                              <MenuItem fx:id="sortByAZButton" mnemonicParsing="false" onAction="#handleSortByTitleAZ" text="Title (A-Z)" />
+                              <MenuItem fx:id="sortByZAButton" mnemonicParsing="false" onAction="#handleSortByTitleZA" text="Title (Z-A)" />
+                              <MenuItem fx:id="sortByDateNewestButton" mnemonicParsing="false" onAction="#handleSortByDateNewest" text="Date (Newest)" />
+                              <MenuItem fx:id="sortByDateOldestButton" mnemonicParsing="false" onAction="#handleSortByDateOldest" text="Date (Oldest)" />
+                              <MenuItem fx:id="sortByRatingHighestButton" mnemonicParsing="false" onAction="#handleSortByRatingHighest" text="Rating (Highest)" />
+                              <MenuItem fx:id="sortByRatingLowestButton" mnemonicParsing="false" onAction="#handleSortByRatingLowest" text="Rating (Lowest)" />
+                           </items>
+                           <font>
+                              <Font size="17.0" />
+                           </font>
+                        </MenuButton>
+                        <Button fx:id="addEntryButton" mnemonicParsing="false" onAction="#handleAddEntryButton" text="➕ Add new entry">
+                           <font>
+                              <Font name="Verdana" size="18.0" />
+                           </font>
+                        </Button>
+                     </children>
                      <BorderPane.margin>
                         <Insets right="15.0" />
                      </BorderPane.margin>
-                  </Button>
+                  </HBox>
                </right>
                <VBox.margin>
                   <Insets />
