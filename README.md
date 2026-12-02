@@ -1,10 +1,17 @@
-# SceneIt
+# SceneIt 🎬
 
-SceneIt is a personal desktop application for tracking movies & TV shows you've watched, or want to watch! Watched entries include a rating from 1 to 5 and can have one optional favorite-scene called a Sceneit. Each Sceneit has a description where you can write your thoughts on your favorite scene. General notes are stored separately from Sceneit descriptions - a Watched entry can have the general overall review notes, and its notes for the Sceneit.
+SceneIt is a personal desktop application for tracking media, specifically movies & TV shows you've watched, or want to watch! Watched entries include a rating from 1 to 5 and can have one optional favorite-scene called a SceneIt. Each SceneIt has a description where you can write your thoughts on your favorite scene. General notes are stored separately from SceneIt descriptions - a Watched entry can have the general overall review notes, and its notes for the SceneIt.
 
-Built by team **GitHappens** for **UTSA CS 3443**.
+Built by team **GitHappens** for **UTSA CS 3443** during Fall 2026
 
-## Technologies
+## Contributors 👤
+
+* Alex Torres
+* Lina Nguyen
+* Isabel Rosel
+* Cameron Pumphrey
+
+## Technologies 🤖
 
 * Java
 * JavaFX
@@ -13,33 +20,34 @@ Built by team **GitHappens** for **UTSA CS 3443**.
 * Maven
 * Apache Commons CSV
 
-## Contributors
+## UML diagram
 
-* Alex Torres
-* Lina Nguyen
-* Isabel Rosel
-* Cameron Pumphrey
+[View the SceneIt UML diagram](uml_diagram/SceneIt_UML.pdf)
 
-## Features
 
-* Browse Want to Watch, Watched, and SceneIt lists
-* Add movies and TV-show entries, edit entries, and delete entries
-* Double-click an entry from the list to view its details
-* Record media type, log date, status, media title, genre, release year, rating, notes, and optional Sceneit description
-* Several "sort by" features: title (A-Z), title (Z-A), date (newest/oldest), rating (highest/lowest)
-* Save changes automatically to local CSV files
 
-**TV seasons** are stored as separate entries. For example, use "Stranger Things Season 1" as the title.
+## Features ⭐
 
-Rating sorting is unavailable on **Want to Watch** because those entries have no rating.
+* Organize movies and TV seasons into Want to Watch and Watched lists
+* Add, edit, and delete media entries
+* Double-click an entry to view its details
+* Record ratings, general review notes, and an optional favorite scene called a SceneIt
+* Browse all entries with a favorite scene in the SceneIt tab
+* Sort entries by title, log date, or rating in ascending or descending order
+* Automatically save changes to local CSV files and reload them when the app starts
 
-## Requirements
+**NOTES:**
 
-* JDK 21 is recommended. Both the project SDK and Maven runner should use JDK 21
-* Git to clone the repository
-* Internet access for the first build to download Maven and dependencies; once those dependencies are cached, the application works offline
+* **TV seasons** are stored as **separate** entries. For example, two separate entries may exist with the titles: "Stranger Things Season 1" and "Stranger Things Season 2"
+* Rating sorting is unavailable on **Want to Watch** because those entries have no rating
 
-The Maven wrapper is included, so a separate Maven installation or JavaFX SDK download is unnecessary.
+## Requirements ✅
+
+* **JDK 21** selected as the Project SDK and the application’s run JRE
+* **IntelliJ IDEA** for the setup instructions below
+* **Internet access** for the initial Maven dependency download; the app works offline afterward
+* The included **data folder**, containing `media.csv` and `scenes.csv`, kept in the project root
+* **Git** if cloning the repository; alternatively, download and extract the ZIP from GitHub
 
 ## Getting started in IntelliJ IDEA
 
@@ -49,34 +57,32 @@ The Maven wrapper is included, so a separate Maven installation or JavaFX SDK do
    git clone https://github.com/UTSA-CS-3443/SceneIt.git
    ```
 2. Open the cloned `SceneIt` folder in IntelliJ IDEA and allow Maven dependencies to load
-3. Select JDK 21 under **File > Project Structure > Project SDK**
-4. Open `SceneitApplication.java` and click the green Run button beside the class
+3. Make sure JDK 21 is selected under **File > Project Structure > Project SDK**
+4. Open `SceneitApplication.java` and run it
 
-Keep the included `data` folder in the project root. If the application cannot find the CSV files, set the run configuration's **Working directory** to the project root, the folder containing `pom.xml` and `data`.
+Keep the included `data` folder in the project root. If the application cannot find the CSV files, set the run configuration's **Working directory** to the project root folder "SceneIt" - the folder containing `pom.xml` and `data`
 
 ## Required data files
 
 Keep the data folder in the project root with both included files.
 
 * `data/media.csv` stores media entries, with the format: (ID, date, type, title, release year, genre, watch status, rating, notes)
-* `data/scenes.csv` stores Sceneit descriptions linked to their owning media IDs, with the format: (mediaId, description)
+* `data/scenes.csv` stores SceneIt descriptions linked to their owning media IDs, with the format: (mediaId, description)
 
-Keep the headers intact. Dates in the CSV use `YYYY-MM-DD`. The application loads these files at startup and writes changes after add, edit, and delete actions.
+Keep the headers intact. Dates in the CSV use `YYYY-MM-DD`. The application loads these files at startup and writes changes after add, edit, and delete actions
 
 ## Using the application
 
 1. Click "Continue" on the welcome screen to proceed to the main screen - "Watched" list will open by default
 2. Use the three tabs to choose which entry list to display
 3. Use "Add new entry" from Watched or Want to Watch to create an entry
-4. Double-click an item from the list to view its details, or use its three-dot menu to edit or delete it
+4. Double-click an item from the list to view its details, or use its three-dot menu to either edit or delete the entry
 5. Use "Sort by" to rearrange the current list based on your preferred sorting view
 
-**Deleting a SceneIt** removes the favorite scene and keeps the Watched media entry. **Deleting a Watched entry** also deletes its associated SceneIt, if one exists.
+*NOTE*: **Deleting a SceneIt** removes the favorite scene and keeps the Watched media entry. **Deleting a Watched entry** also deletes its associated SceneIt, if one exists.
 
 ## Known issues
 
-* FXML files declare JavaFX API version 26 while the project uses JavaFX 21.0.6. This produces a console warning. The previously tested workflows loaded successfully on Windows
-* The application expects the data folder and valid CSV files to exist. Missing files, malformed records, or an incorrect working directory can prevent startup
-* When switching from a rating-sorted tab to Want to Watch, rating sorting is skipped. Choose a title or date sort to set a defined order for that list
-* Saving updates two CSV files separately. An interrupted or failed write can leave the files inconsistent. Keep a backup of important data
+* No known issues were found during our testing
+* Startup requires the included `data` folder, valid CSV files, and the correct working directory, as described in the setup instructions
 
