@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox spacing="15.0" styleClass="entry-form" stylesheets="@../styles/add-edit-entry-screen.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.sceneit.controller.AddEditEntryController">
+<VBox spacing="15.0" styleClass="entry-form" stylesheets="@../styles/add-edit-entry-screen.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.sceneit.controller.AddEditEntryController">
    <children>
       <Label fx:id="formTitleLabel" text="Add Entry" textFill="WHITE">
          <font>
