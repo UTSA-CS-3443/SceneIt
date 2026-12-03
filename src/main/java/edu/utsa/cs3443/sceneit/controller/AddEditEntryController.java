@@ -15,12 +15,14 @@ import java.util.Arrays;
 /**
  * Controller for the Add/Edit Entry screen in the Sceneit application.
  * <p>
- * Manages user input, field validation, UI state toggling, and data persistence
- * when creating a new {@link Media} entry or modifying an existing one.
+ * Reads and validates user input, toggles watched-only controls, and adds or
+ * replaces entries in the shared {@link Manager}. It does not write CSV files;
+ * {@link MainScreenController} saves the manager after this form closes.
  * </p>
  */
 public class AddEditEntryController {
 
+    // FXML injects these controls by matching each field name to its fx:id.
     @FXML private Label formTitleLabel;
     @FXML private ComboBox<String> typeComboBox;
     @FXML private ComboBox<String> statusComboBox;
@@ -35,7 +37,7 @@ public class AddEditEntryController {
     @FXML private DatePicker datePicker;
     @FXML private TextArea notesTextArea;
 
-    //State Variable to track if we are Editing an existing item
+    // null means Add mode; otherwise this is the original entry being edited.
     private Media currentMedia;
     private Manager manager;
 
@@ -44,7 +46,9 @@ public class AddEditEntryController {
      * <p>
      * Populates the media type and watch status combo boxes, sets default form values
      * for a new entry ("Movie", "Want to Watch", and the current date), and disables the
-     * favorite scene text area by default.
+     * favorite scene text area by default. The rating and SceneIt sections are
+     * hidden and removed from layout until Watched is selected. This runs before
+     * the opening controller supplies the manager and any existing entry.
      * </p>
      */
     @FXML
@@ -82,7 +86,7 @@ public class AddEditEntryController {
      * Pre-selects the watch status combo box based on the active tab when adding a new entry
      * and updates access to the rating and SceneIt fields accordingly.
      *
-     * @param status the {@link WatchStatus} to pre-select in the form
+     * @param status WATCHED to select Watched; all other values select Want to Watch
      */
     public void setCurrentStatus(WatchStatus status) {
         if (status == WatchStatus.WATCHED) {
@@ -97,7 +101,8 @@ public class AddEditEntryController {
     /**
      * Configures the form for either Add Mode or Edit Mode.
      * <p>
-     * Passing {@code null} sets the form header to "Add Entry" with blank fields.
+     * Passing {@code null} sets the form header to "Add Entry" and leaves the
+     * defaults established by {@link #initialize()}; it does not clear old input.
      * Passing an existing {@link Media} object sets the form header to "Edit Entry"
      * and pre-fills all form fields with that media's existing data.
      * </p>
@@ -119,6 +124,7 @@ public class AddEditEntryController {
             notesTextArea.setText(media.getNotes());
             datePicker.setValue(media.getDate());
 
+            // Storage identifiers differ from the human-readable dropdown labels.
             if ("MOVIE".equals(media.getType())) {
                 typeComboBox.setValue("Movie");
             } else {
@@ -132,6 +138,7 @@ public class AddEditEntryController {
                 genreTextField.setText(String.join(", ", media.getGenres()));
             }
 
+            // Set status before restoring rating/scene text, since status events can clear it.
             if (media.getWatchStatus() == WatchStatus.WATCHED){
                 statusComboBox.setValue("Watched");
                 if(media.getRating() != null){
@@ -158,7 +165,8 @@ public class AddEditEntryController {
     private void handleStatusChange(ActionEvent event) {
         updateSceneAccess();
 
-        // Resizes the window to make it bigger if going from "Want to Watch" to "Watched"
+        // setValue() can fire this handler before a Scene or Stage has been attached.
+        // Once attached, fit the window to the newly shown or hidden controls.
         if (statusComboBox.getScene() != null
             && statusComboBox.getScene().getWindow() != null) {
 
@@ -179,7 +187,8 @@ public class AddEditEntryController {
         String status = statusComboBox.getValue();
         boolean isWatched = "Watched".equals(status);
 
-        //toggle SceneIt section visbility
+        // Visible controls drawing; managed controls whether layout reserves space.
+        // Toggle SceneIt section visibility.
         sceneItTextAreaBox.setVisible(isWatched);
         sceneItTextAreaBox.setManaged(isWatched); // This collapses the layout space when hidden
         sceneTextArea.setDisable(!isWatched); // Makes Sceneit text box disabled if entry is not watched
@@ -189,7 +198,7 @@ public class AddEditEntryController {
         ratingBox.setManaged(isWatched);
         ratingField.setDisable(!isWatched);  // Disable rating field if entry is not "Watched"
 
-        //clear bot inputs if user switches back to want to watch
+        // Clear both inputs when switching to Want to Watch; this changes form text only.
         if (!isWatched) {
             sceneTextArea.clear();
             ratingField.clear();
@@ -197,12 +206,15 @@ public class AddEditEntryController {
     }
 
     /**
-     * Validates all form inputs and saves the media entry to the {@link Manager}.
+     * Reads form values, validates them, and applies an entry to the shared manager.
      * <p>
      * Performs validation on title, date, release year, genres, rating range (1.0–5.0),
      * and status-specific rating rules. If valid, either creates a new {@link Movie} or
      * {@link TvShow} in Add Mode, or replaces the existing entry in Edit Mode, attaches a
-     * {@link FavoriteScene} if applicable, and closes the window.
+     * {@link FavoriteScene} if applicable, and closes the window. Model constructors
+     * perform additional validation, such as rejecting invalid genre separators
+     * and non-finite ratings. Validation errors leave the form open.
+     * CSV persistence is handled by the main controller after the form closes.
      * </p>
      *
      * @param event the action event triggered by clicking the Save button
@@ -250,9 +262,11 @@ public class AddEditEntryController {
             showError("Missing Genre", "Please enter at least one genre (e.g., Action, Drama).");
             return;
         }
+        // Split on commas and discard surrounding separator whitespace.
+        // The model receives separate names; pipes are used only during CSV storage.
         List<String> genres = Arrays.asList(genreText.split("\\s*,\\s*"));
 
-        // Map status to watchStatus
+        // Convert the dropdown's display text to the enum expected by the model.
         WatchStatus watchStatus = "Watched".equals(statusString) ? WatchStatus.WATCHED : WatchStatus.WANT_TO_WATCH;
 
         // Parse and validate rating
@@ -280,7 +294,7 @@ public class AddEditEntryController {
             return;
         }
 
-        // After validating all fields, create or edit the media object
+        // Build a validated object before adding/replacing anything in the manager.
         try {
             // (Add) mode
             if (currentMedia == null) {
@@ -304,6 +318,8 @@ public class AddEditEntryController {
                 manager.addMedia(newMedia);
 
             } else { // (Edit) mode
+                // Keep the persistent ID but allow a different concrete media class.
+                // The original entry stays untouched if construction throws an error.
                 Media replacement;
                 // Check which type of media it is and create corresponding object
                 if ("Movie".equals(type)) {
@@ -318,12 +334,13 @@ public class AddEditEntryController {
                     );
                 }
 
-                // Add a Sceneit if the status is Watched & Sceneit text is NOT empty
-                // (This handles both creating a new Sceneit, or editing an existing Sceneit description)
+                // A new replacement starts without a scene. Attach the current form
+                // text to preserve/add/change one, or leave it absent if cleared.
                 if (watchStatus == WatchStatus.WATCHED && !sceneText.isEmpty()) {
                     replacement.setFavoriteScene(new FavoriteScene(sceneText));
                 }
 
+                // Commit the replacement only after its fields and scene are valid.
                 manager.replaceMedia(replacement);
             }
         } catch (IllegalArgumentException | IllegalStateException e) {
@@ -335,7 +352,8 @@ public class AddEditEntryController {
     }
 
     /**
-     * Handles the Cancel button action by closing the form without saving changes.
+     * Closes the form without applying its current input to the manager.
+     * The main controller may still write the unchanged manager after closing.
      *
      * @param event the action event triggered by clicking the Cancel button
      */
@@ -353,7 +371,7 @@ public class AddEditEntryController {
     }
 
     /**
-     * Displays a modal error dialog with the specified title and message.
+     * Displays a modal error dialog with the passed specified title and message.
      *
      * @param title   the title text of the alert dialog window
      * @param message the error description displayed in the dialog body

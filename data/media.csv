@@ -1,17 +1,31 @@
 id,date,type,title,releaseYear,genres,watchStatus,rating,notes
-2,2026-01-01,TV_SHOW,Harbor Lights Season 1,2023,Drama|Mystery,WANT_TO_WATCH,,Try the first episode this weekend. Maybe next weekend
-3,2026-01-27,MOVIE,"Coffee, Rain and Other Plans",2022,Comedy|Romance,WANT_TO_WATCH,,
-4,2026-02-23,TV_SHOW,Orbit Academy Season 2,2025,Animation|Sci-fi,WANT_TO_WATCH,,Watch after finishing season one.
-5,2026-03-21,MOVIE,Quiet Signals,2021,Thriller|Mystery,WANT_TO_WATCH,,"The trailer looked interesting, especially the setting."
-6,2026-04-17,TV_SHOW,The Garden Club Season 1,2024,Comedy|Drama,WANT_TO_WATCH,,
-7,2026-05-13,MOVIE,Paper Satellites,2020,Drama|Sci-fi,WATCHED,4.6,"Loved the characters, but the middle felt slow."
-9,2026-07-05,MOVIE,Zootopia,2024,Comedy|Crime,WATCHED,4.0,"Funny, clever and easy to rewatch."
-10,2026-08-01,TV_SHOW,Riverstone Season 3,2024,Adventure|Fantasy,WATCHED,5.0,
-11,2026-08-27,MOVIE,Sunday at the Arcade,2019,Comedy|Family,WATCHED,2.5,Good soundtrack; the story did not work for me.
-12,2026-09-23,MOVIE,Star Wars Episode X: The Rise of Skywalker,2019,Action|Sci-Fi,WATCHED,1.5,Horrible. Absolutely horrible.
-13,2026-10-19,TV_SHOW,Stranger Things Season 3,2019,Sci-Fi|Action,WATCHED,5.0,Loved it!
-14,2026-11-15,MOVIE,Good Boys,2019,Comedy,WANT_TO_WATCH,,"This is a test description, haha"
-15,2026-11-16,MOVIE,Hunger Games,2010,Fantasy,WATCHED,4.5,Need to rewatch with partner
-16,2026-11-16,MOVIE,DoomsDay,2026,Hero,WANT_TO_WATCH,,super excited to see this!
-17,2026-11-16,MOVIE,Oppenheimer,2017,Drama,WATCHED,5.0,"The greatest movie I've ever seen, watched it three times in theaters"
-18,2026-11-30,MOVIE,Apple,1924,Hello,WATCHED,3.2,Hello
+11,2026-07-17,MOVIE,12 Angry Men,1957,Drama|Crime,WATCHED,5.0,A tense debate that makes a single room feel compelling.
+29,2026-03-24,MOVIE,The Lord of the Rings: The Fellowship of the Ring,2001,Fantasy|Adventure,WATCHED,4.5,"The journey balances friendship, danger, and discovery."
+9,2026-04-08,MOVIE,The Grand Budapest Hotel,2014,Comedy|Adventure,WANT_TO_WATCH,,
+2,2026-11-10,MOVIE,Back to the Future,1985,Sci-Fi|Adventure|Comedy,WANT_TO_WATCH,,Planning a classic movie night.
+21,2026-01-24,MOVIE,Avengers: Endgame,2019,Action|Adventure|Sci-Fi,WATCHED,4.0,A large-scale conclusion to the ensemble story.
+24,2026-11-25,MOVIE,Jurassic Park,1993,Sci-Fi|Adventure|Thriller,WATCHED,4.5,The mix of wonder and suspense works well.
+10,2026-10-04,MOVIE,Whiplash,2014,Drama|Music,WANT_TO_WATCH,,Interested in the music and performances.
+12,2026-05-23,MOVIE,Alien,1979,Sci-Fi|Horror,WATCHED,4.0,The atmosphere is the strongest part.
+28,2026-11-07,MOVIE,The Dark Knight,2008,Action|Crime|Drama,WATCHED,5.0,The escalating moral choices keep the story tense.
+4,2026-05-10,MOVIE,Dune: Part Two,2024,Sci-Fi|Adventure,WANT_TO_WATCH,,Watch after revisiting the first film.
+1,2026-10-29,MOVIE,Arrival,2016,Sci-Fi|Drama,WANT_TO_WATCH,,Interested in the language and first-contact story.
+27,2026-10-26,MOVIE,Star Wars: Episode V - The Empire Strikes Back,1980,Sci-Fi|Action|Adventure,WATCHED,4.5,The character conflicts make this especially engaging.
+25,2026-10-24,MOVIE,Spider-Man: Into the Spider-Verse,2018,Animation|Action|Adventure,WATCHED,5.0,The comic-book animation gives the story its own identity.
+5,2026-06-30,MOVIE,Everything Everywhere All at Once,2022,Sci-Fi|Action|Comedy,WANT_TO_WATCH,,Curious about its mix of family drama and multiverse action.
+22,2026-01-20,MOVIE,Inception,2010,Sci-Fi|Action|Thriller,WATCHED,4.5,The layered structure makes it rewarding to revisit.
+13,2026-08-04,MOVIE,Finding Nemo,2003,Animation|Adventure|Family,WATCHED,3.5,"Colorful, funny, and easy to revisit."
+19,2026-01-18,MOVIE,The Truman Show,1998,Comedy|Drama,WATCHED,4.0,An interesting premise with an emotional payoff.
+20,2026-01-12,MOVIE,WALL-E,2008,Animation|Sci-Fi|Romance,WATCHED,5.0,
+16,2026-04-19,MOVIE,La La Land,2016,Musical|Romance|Drama,WATCHED,2.5,The music and visual style stood out.
+17,2026-07-05,MOVIE,Mad Max: Fury Road,2015,Action|Adventure|Sci-Fi,WATCHED,4.5,Inventive action with very little downtime.
+18,2026-01-16,MOVIE,The Social Network,2010,Biography|Drama,WATCHED,3.5,Sharp dialogue and a strong pace.
+26,2026-09-15,MOVIE,Spirited Away,2001,Animation|Fantasy|Adventure,WATCHED,4.0,The setting is full of imaginative details.
+14,2026-04-02,MOVIE,Get Out,2017,Horror|Thriller,WATCHED,4.5,The suspense builds steadily.
+15,2026-10-22,MOVIE,Gladiator,2000,Action|Adventure|Drama,WATCHED,3.0,
+7,2026-04-22,MOVIE,Knives Out,2019,Mystery|Comedy|Crime,WANT_TO_WATCH,,Saving this mystery for a weekend.
+6,2026-06-08,MOVIE,Fantastic Mr. Fox,2009,Animation|Adventure|Comedy,WANT_TO_WATCH,,
+23,2026-01-17,MOVIE,Interstellar,2014,Sci-Fi|Adventure|Drama,WATCHED,5.0,The score and space imagery are memorable.
+3,2026-07-22,MOVIE,Coco,2017,Animation|Adventure|Family,WANT_TO_WATCH,,
+30,2026-06-10,MOVIE,The Matrix,1999,Sci-Fi|Action,WATCHED,4.0,A distinctive blend of action and questions about reality.
+8,2026-10-14,MOVIE,Parasite,2019,Thriller|Drama,WANT_TO_WATCH,,Avoiding spoilers before watching.
